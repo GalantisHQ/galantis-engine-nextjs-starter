@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # The first push can come some minutes before `galantis` is at npm. With a lock file it was there already.
+      - name: Wait until npm has the package this one is built on
+        if: hashFiles('package-lock.json') == ''
+        run: |
+          for _ in $(seq 40); do
+            curl -fsS -o /dev/null https://registry.npmjs.org/galantis && exit 0
+            sleep 30
+          done
+          echo '::error::npm has no package galantis.'
+          exit 1
+      - run: if [ -f package-lock.json ]; then npm ci --ignore-scripts; else npm install --ignore-scripts; fi
+      - run: npm run check
