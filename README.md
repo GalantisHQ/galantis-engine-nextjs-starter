@@ -8,6 +8,25 @@
 
 A small Next.js app that sends an email with [Galantis Engine](https://www.galantis.com/engine) and follows it to the mailbox with a signed webhook. App Router, TypeScript, one stylesheet, no database.
 
+The call that sends, in a server action:
+
+```ts
+'use server'
+
+import { Galantis } from 'galantis'
+
+const galantis = new Galantis() // reads GALANTIS_API_KEY
+
+export async function sendEmail() {
+  const message = await galantis.messages.send({
+    to: 'delivered@test.galantisemail.com',
+    subject: 'Your order 1001 is packed',
+    text: 'Hi Ada, your order 1001 leaves today.',
+  })
+  return { id: message.id, status: message.status } // queued, or refused
+}
+```
+
 ![The form on the left. On the right the email was accepted, sent and delivered.](./app/opengraph-image.png)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FGalantisHQ%2Fgalantis-engine-nextjs-starter&project-name=galantis-engine-nextjs-starter&repository-name=galantis-engine-nextjs-starter&env=GALANTIS_API_KEY&envDescription=Your+sandbox+key+of+Galantis+Engine.+You+get+one+when+you+sign+up.&envLink=https%3A%2F%2Fwww.galantis.com%2Fengine%2Fmessaging%2Fguides%2Fsandbox)
@@ -18,7 +37,7 @@ You need a sandbox key. [Sign up](https://console.engine.galantis.com) and you g
 
 You need Node.js 22.12 or later.
 
-1. Clone this repository and run `npm install`.
+1. Run `npx create-next-app@latest my-app --example https://github.com/GalantisHQ/galantis-engine-nextjs-starter`, or clone this repository and run `npm install`.
 2. Copy `.env.example` to `.env.local` and put your sandbox key in it, as `GALANTIS_API_KEY`.
 3. Run `npm run dev`, open http://localhost:3000 and press **Send email**.
 
