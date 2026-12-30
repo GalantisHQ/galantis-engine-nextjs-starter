@@ -1,4 +1,4 @@
-const repository = 'https://github.com/GalantisHQ/galantis-nextjs-starter'
+const repository = 'https://github.com/GalantisHQ/galantis-engine-nextjs-starter'
 
 export const links = {
   repository,

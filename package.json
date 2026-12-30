@@ -5,10 +5,10 @@
   "homepage": "https://www.galantis.com/engine/nextjs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GalantisHQ/galantis-nextjs-starter.git"
+    "url": "git+https://github.com/GalantisHQ/galantis-engine-nextjs-starter.git"
   },
   "bugs": {
-    "url": "https://github.com/GalantisHQ/galantis-nextjs-starter/issues",
+    "url": "https://github.com/GalantisHQ/galantis-engine-nextjs-starter/issues",
     "email": "support@galantis.com"
   },
   "license": "MIT",

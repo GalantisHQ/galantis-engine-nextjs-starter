@@ -1,10 +1,16 @@
-# Send an email and see it arrive, with Next.js
+[![Galantis Engine for Next.js](https://raw.githubusercontent.com/GalantisHQ/galantis-engine-nextjs-starter/main/.github/cover.png)](https://www.galantis.com/engine/nextjs)
+
+# Galantis Engine for Next.js
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
+
+[Guide for Next.js](https://www.galantis.com/engine/nextjs) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
 A small Next.js app that sends an email with [Galantis Engine](https://www.galantis.com/engine) and follows it to the mailbox with a signed webhook. App Router, TypeScript, one stylesheet, no database.
 
 ![The form on the left. On the right the email was accepted, sent and delivered.](./app/opengraph-image.png)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FGalantisHQ%2Fgalantis-nextjs-starter&project-name=galantis-nextjs-starter&repository-name=galantis-nextjs-starter&env=GALANTIS_API_KEY&envDescription=Your+sandbox+key+of+Galantis+Engine.+You+get+one+when+you+sign+up.&envLink=https%3A%2F%2Fwww.galantis.com%2Fengine%2Fmessaging%2Fguides%2Fsandbox)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FGalantisHQ%2Fgalantis-engine-nextjs-starter&project-name=galantis-engine-nextjs-starter&repository-name=galantis-engine-nextjs-starter&env=GALANTIS_API_KEY&envDescription=Your+sandbox+key+of+Galantis+Engine.+You+get+one+when+you+sign+up.&envLink=https%3A%2F%2Fwww.galantis.com%2Fengine%2Fmessaging%2Fguides%2Fsandbox)
 
 You need a sandbox key. [Sign up](https://console.engine.galantis.com) and you get one: no domain, no card. Vercel asks for it as `GALANTIS_API_KEY`.
 
@@ -54,6 +60,13 @@ Then put a login in front of the page.
 - **Change the store.** [`lib/store.ts`](./lib/store.ts) uses the Runtime Cache of Vercel. It needs no setup, and it can forget at any time. Keep your emails in a database: that file is the only one that changes.
 - **Keep one region.** The Runtime Cache is per region, and so is what this app remembers.
 
-## Licence
+## Documentation and help
 
-MIT, see [LICENSE](./LICENSE): copy it and build on it. Galantis Engine has its [own terms](https://www.galantis.com/engine/legal/terms-of-service).
+- [Galantis Engine for Next.js](https://www.galantis.com/engine/nextjs): how it works, with examples
+- [Documentation](https://www.galantis.com/engine/docs) and [every error with its fix](https://www.galantis.com/engine/messaging/errors)
+- For AI assistants and coding agents: [llms.txt](https://www.galantis.com/engine/llms.txt). Every page of the documentation is also there as Markdown: add `.md` to its address
+- Questions: support@galantis.com, or [an issue on GitHub](https://github.com/GalantisHQ/galantis-engine-nextjs-starter/issues)
+
+## License
+
+[MIT](LICENSE). Galantis is a trade name of DigiFist BV, Antwerp, Belgium. Copy it and build on it. Galantis Engine has its [own terms](https://www.galantis.com/engine/legal/terms-of-service). Next.js is a trademark of Vercel.
