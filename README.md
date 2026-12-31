@@ -1,6 +1,6 @@
-[![Galantis Engine for Next.js](https://raw.githubusercontent.com/GalantisHQ/galantis-engine-nextjs-starter/main/.github/cover.png)](https://www.galantis.com/engine/nextjs)
-
 # Galantis Engine for Next.js
+
+[![Galantis Engine for Next.js](https://raw.githubusercontent.com/GalantisHQ/galantis-engine-nextjs-starter/main/.github/cover.png)](https://www.galantis.com/engine/nextjs)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
 
