@@ -1,19 +1,31 @@
-import type { NextConfig } from 'next'
+import { existsSync } from "node:fs";
+import type { NextConfig } from "next";
 
-const config: NextConfig = {
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
   poweredByHeader: false,
-  // One copy for all routes, so they share the cache in memory while you develop.
-  serverExternalPackages: ['@vercel/functions'],
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+  // The first page shows the pages that are in this build: .vercelignore can hold some back.
+  env: { PAGES: ["sign-in", "forgot-password", "order-updates"].filter((page) => existsSync(`app/${page}/page.tsx`)).join() },
   headers: async () => [
     {
-      source: '/:path*',
+      source: "/:path*",
       headers: [
-        { key: 'X-Content-Type-Options', value: 'nosniff' },
-        { key: 'X-Frame-Options', value: 'DENY' },
-        { key: 'Referrer-Policy', value: 'no-referrer' },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "DENY" },
+        // Nothing goes to other sites. "no-referrer" would hide our own forms from the server too, and it then refuses them.
+        { key: "Referrer-Policy", value: "same-origin" },
       ],
     },
   ],
-}
+};
 
-export default config
+export default nextConfig;

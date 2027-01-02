@@ -1,0 +1,6 @@
+# These pages wait until you did their steps in the README, under "Go live". Then take out their lines.
+/app/sign-in
+/app/forgot-password
+/app/reset-password
+/app/order-updates
+/app/api/galantis

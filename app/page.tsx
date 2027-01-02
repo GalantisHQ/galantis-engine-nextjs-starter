@@ -1,59 +1,48 @@
-import { randomUUID } from 'node:crypto'
-import { Starter } from '@/components/starter'
-import { Mark } from '@/components/icons'
-import { links } from '@/lib/links'
-import { recipients } from '@/lib/recipients'
-import { findEmail, readProgress } from '@/lib/store'
+import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
+import { FirstEmail } from '@/components/first-email'
 
-type Props = { searchParams: Promise<{ email?: string | string[] }> }
+const pages = [
+  { path: 'sign-in', title: 'Sign in', text: 'With a code of six digits by email. No password.' },
+  { path: 'forgot-password', title: 'Reset a password', text: 'With a link by email that works once.' },
+  { path: 'order-updates', title: 'Follow an order', text: 'On WhatsApp, or by email where WhatsApp cannot bring it.' },
+]
+const here = process.env.PAGES?.split(',') ?? []
+/** Only with `npm run dev`: the screen where every message of this app lands. */
+const inbox = process.env.MOCKSEND_URL
 
-export default async function Page({ searchParams }: Props) {
-  // The id stands in the address, so a refresh keeps the email you were looking at.
-  const { email: id } = await searchParams
-  const email = typeof id === 'string' ? await findEmail(id) : null
-  const progress = email && { email, ...(await readProgress(email.id)) }
-
+export default function Home() {
   return (
-    <>
-      <header className="bar">
-        <span className="brand" translate="no">
-          <Mark />
-          Galantis Engine
-          <span className="brand__sub">Next.js starter</span>
-        </span>
-        <nav aria-label="Links">
-          <a className="link" href={links.docs}>
-            Docs
-          </a>
-          <a className="button button--light button--small" href={links.deploy}>
-            Deploy
-          </a>
-        </nav>
+    <main className="mx-auto grid w-full max-w-xl gap-12 px-6 py-16">
+      <header className="grid gap-3">
+        <h1 className="text-3xl font-semibold tracking-tight">Your app starts here</h1>
+        <p className="text-muted-foreground">
+          Open a page and try it. {inbox && <>Every message lands in <a className="text-foreground underline underline-offset-4" href={inbox} target="_blank">your inbox on this machine</a>.</>}
+        </p>
       </header>
 
-      <main>
-        <div className="intro">
-          <h1>
-            Send an email. <span>See it arrive.</span>
-          </h1>
-          <p>It leaves from a server action, and a signed webhook tells you each step on its way.</p>
+      <ul className="divide-y border-y">
+        {pages.map(({ path, title, text }) => (
+          <li key={path}>
+            {here.includes(path) ? (
+              <Link href={`/${path}`} className="group flex items-center justify-between gap-6 py-4">
+                <span><span className="block font-medium">{title}</span><span className="text-sm text-muted-foreground">{text}</span></span>
+                <ArrowRight aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            ) : (
+              <p className="py-4"><span className="block font-medium">{title}</span><span className="text-sm text-muted-foreground">Not in this build yet. The README says what it needs first.</span></p>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <section className="grid gap-4">
+        <div className="grid gap-1">
+          <h2 className="font-medium">Send a first email</h2>
+          <p className="text-sm text-muted-foreground">To a test address that belongs to nobody. Each step shows here.</p>
         </div>
-
-        <Starter
-          draft={randomUUID()}
-          recipients={recipients()}
-          initial={progress}
-          hasKey={Boolean(process.env.GALANTIS_API_KEY)}
-          hasWebhook={Boolean(process.env.GALANTIS_WEBHOOK_SECRET)}
-        />
-      </main>
-
-      <footer className="foot">
-        <p>The sandbox addresses reach nobody, so you can press the button as often as you like.</p>
-        <a className="link" href={links.repository}>
-          Read the code
-        </a>
-      </footer>
-    </>
+        <FirstEmail />
+      </section>
+    </main>
   )
 }

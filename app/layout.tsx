@@ -1,31 +1,19 @@
-import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
-import './globals.css'
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
-
-const title = 'Send an email. See it arrive.'
-const description = 'A Next.js starter that sends an email and follows it to the mailbox with a signed webhook.'
+const sans = Geist({ variable: "--font-sans", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'localhost:3000'}`),
-  title,
-  description,
-  openGraph: { title, description, type: 'website' },
-}
+  title: "Your App",
+  description: "Sign-in, password reset and order updates, with messages that already work.",
+};
 
-export const viewport: Viewport = { themeColor: '#0e0e0f', colorScheme: 'dark' }
-
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
-      <body>
-        <a className="skip" href="#starter">
-          Skip to the form
-        </a>
-        {children}
-      </body>
+    <html lang="en" className={`${sans.variable} ${mono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
-  )
+  );
 }
